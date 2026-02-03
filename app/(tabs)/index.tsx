@@ -1,74 +1,185 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+import { Image, StyleSheet, Platform, TouchableOpacity, View, Dimensions } from 'react-native';
+import { Link } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import React from 'react';
+
+const { width } = Dimensions.get('window');
 
 export default function HomeScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12'
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          Tap the Explore tab to learn more about what's included in this starter app.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          When you're ready, run{' '}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView style={styles.container}>
+      <View style={styles.header}>
+        <ThemedText type="title" style={styles.title}>Sticker Chat</ThemedText>
+        <ThemedText style={styles.subtitle}>Express yourself with stickers & emojis</ThemedText>
+      </View>
+
+      <View style={styles.content}>
+        <View style={styles.illustrationContainer}>
+          <Ionicons name="chatbubbles-outline" size={80} color="#0a7ea4" />
+          <View style={styles.floatingEmoji}>
+            <ThemedText style={{ fontSize: 40 }}>😎</ThemedText>
+          </View>
+        </View>
+
+        <Link href="/chat" asChild>
+          <TouchableOpacity style={styles.card} activeOpacity={0.8}>
+            <View style={styles.cardContent}>
+              <View style={styles.iconContainer}>
+                <Ionicons name="navigate-circle" size={42} color="#fff" />
+              </View>
+              <View style={styles.textContainer}>
+                <ThemedText type="defaultSemiBold" style={styles.cardTitle}>Enter Chat Room</ThemedText>
+                <ThemedText style={styles.cardSubtitle}>Demo the new Sticker Board</ThemedText>
+              </View>
+              <Ionicons name="chevron-forward" size={24} color="#C7C7CC" />
+            </View>
+          </TouchableOpacity>
+        </Link>
+
+        <View style={styles.infoContainer}>
+          <ThemedText style={styles.infoText}>
+            Supported features:
+          </ThemedText>
+          <View style={styles.featureRow}>
+            <FeatureBadge icon="images-outline" text="Stickers" />
+            <FeatureBadge icon="Happy-outline" text="Emojis" />
+            <FeatureBadge icon="text-outline" text="Text" />
+          </View>
+        </View>
+      </View>
+
+      <View style={styles.footer}>
+        <ThemedText style={styles.footerText}>Built with Expo SDK 54</ThemedText>
+      </View>
+    </SafeAreaView>
   );
 }
 
+function FeatureBadge({ icon, text }: { icon: any, text: string }) {
+  return (
+    <View style={styles.badge}>
+      <Ionicons name={icon} size={16} color="#0a7ea4" />
+      <ThemedText style={styles.badgeText}>{text}</ThemedText>
+    </View>
+  )
+}
+
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+    backgroundColor: '#fff',
+  },
+  header: {
+    paddingHorizontal: 24,
+    paddingTop: 40,
+    paddingBottom: 20,
+  },
+  title: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#0a7ea4',
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#6e6e73',
+    marginTop: 4,
+  },
+  content: {
+    flex: 1,
+    paddingHorizontal: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  illustrationContainer: {
+    marginBottom: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    height: 150,
+    width: 150,
+    backgroundColor: '#f0f9ff',
+    borderRadius: 75,
+  },
+  floatingEmoji: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    transform: [{ rotate: '15deg' }],
+  },
+  card: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 20,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.1,
+    shadowRadius: 12,
+    elevation: 5, // Android shadow
+    padding: 20,
+    marginBottom: 30,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  cardContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  iconContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: '#0a7ea4',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 16,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  textContainer: {
+    flex: 1,
   },
+  cardTitle: {
+    fontSize: 18,
+    color: '#000',
+  },
+  cardSubtitle: {
+    fontSize: 14,
+    color: '#8e8e93',
+  },
+  infoContainer: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  infoText: {
+    fontSize: 14,
+    color: '#8e8e93',
+    marginBottom: 12,
+  },
+  featureRow: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  badge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#f0f9ff',
+    paddingVertical: 6,
+    paddingHorizontal: 12,
+    borderRadius: 12,
+    gap: 6,
+  },
+  badgeText: {
+    fontSize: 12,
+    color: '#0a7ea4',
+    fontWeight: '600',
+  },
+  footer: {
+    padding: 20,
+    alignItems: 'center',
+  },
+  footerText: {
+    color: '#ccc',
+    fontSize: 12,
+  }
 });
